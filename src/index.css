@@ -146,6 +146,14 @@ body {
   height: 0;
 }
 
+/* A pending thread can have three shimmering usage cells. Thousands of
+   animated layers can exceed Core Animation's transaction size on macOS.
+   Keep the static placeholders, and leave the bounded loading UI animated. */
+.thread-workspace .tw-thread-row .tw-skeleton::after {
+  content: none;
+  animation: none;
+}
+
 /* Glow Card V2 — aurora effect driven by CSS variables */
 .glow-card-aurora {
   background: radial-gradient(
